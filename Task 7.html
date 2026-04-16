@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Interactive Form</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: linear-gradient(to right, #ff9a9e, #fad0c4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Container */
+.container {
+    background: white;
+    padding: 25px;
+    width: 350px;
+    border-radius: 10px;
+}
+
+/* Inputs */
+input, select {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+}
+
+/* Button */
+button {
+    width: 100%;
+    padding: 10px;
+    background: #ff758c;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+/* Output */
+.output {
+    margin-top: 15px;
+    padding: 10px;
+    background: #f4f4f4;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Student Form</h2>
+
+    <!-- Name -->
+    <input type="text" id="name" placeholder="Enter Name" oninput="showName()">
+
+    <!-- Course -->
+    <select id="course" onchange="showCourse()">
+        <option value="">Select Course</option>
+        <option>BCA</option>
+        <option>BSc</option>
+        <option>BTech</option>
+    </select>
+
+    <!-- Marks -->
+    <input type="number" id="marks" placeholder="Enter Marks" oninput="checkGrade()">
+
+    <!-- Button -->
+    <button onclick="submitForm()">Submit</button>
+
+    <!-- Output -->
+    <div class="output">
+        <p id="displayName"></p>
+        <p id="displayCourse"></p>
+        <p id="grade"></p>
+        <p id="finalMsg"></p>
+    </div>
+</div>
+
+<script>
+// Event: oninput
+function showName() {
+    let name = document.getElementById("name").value;
+    document.getElementById("displayName").innerText = "Name: " + name;
+}
+
+// Event: onchange
+function showCourse() {
+    let course = document.getElementById("course").value;
+    document.getElementById("displayCourse").innerText = "Course: " + course;
+}
+
+// Event: oninput (marks → grade)
+function checkGrade() {
+    let marks = document.getElementById("marks").value;
+    let grade = "";
+
+    if (marks >= 90) grade = "A";
+    else if (marks >= 75) grade = "B";
+    else if (marks >= 50) grade = "C";
+    else if (marks > 0) grade = "Fail";
+
+    document.getElementById("grade").innerText = "Grade: " + grade;
+}
+
+// Event: onclick
+function submitForm() {
+    let name = document.getElementById("name").value;
+    let course = document.getElementById("course").value;
+
+    if (name === "" || course === "") {
+        document.getElementById("finalMsg").innerText = "Fill all fields!";
+    } else {
+        document.getElementById("finalMsg").innerText = "Form Submitted Successfully 🎉";
+    }
+}
+</script>
+
+</body>
+</html>

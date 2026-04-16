@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Student Registration Form</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #43cea2, #185a9d);
+    margin: 0;
+    padding: 0;
+}
+
+/* Form Container */
+.container {
+    width: 400px;
+    margin: 50px auto;
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+/* Heading */
+h2 {
+    text-align: center;
+}
+
+/* Inputs */
+input, select, textarea {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+/* Gender */
+.gender {
+    margin: 10px 0;
+}
+
+/* Button */
+button {
+    width: 100%;
+    padding: 12px;
+    background: #43cea2;
+    color: white;
+    border: none;
+    font-size: 16px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #2ebf91;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Student Registration</h2>
+
+    <form>
+        <input type="text" placeholder="Full Name" required>
+        <input type="email" placeholder="Email Address" required>
+        <input type="tel" placeholder="Phone Number" required>
+
+        <input type="date" required>
+
+        <select required>
+            <option value="">Select Course</option>
+            <option>BCA</option>
+            <option>BSc</option>
+            <option>BTech</option>
+        </select>
+
+        <!-- Gender -->
+        <div class="gender">
+            Gender:
+            <label><input type="radio" name="g"> Male</label>
+            <label><input type="radio" name="g"> Female</label>
+        </div>
+
+        <!-- Address -->
+        <textarea placeholder="Address" rows="3"></textarea>
+
+        <!-- Skills -->
+        <div class="gender">
+            Skills:
+            <label><input type="checkbox"> HTML</label>
+            <label><input type="checkbox"> CSS</label>
+            <label><input type="checkbox"> JavaScript</label>
+        </div>
+
+        <button type="submit">Register</button>
+    </form>
+</div>
+
+</body>
+</html>

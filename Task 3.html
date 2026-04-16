@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>To-Do App</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: linear-gradient(to right, #00c6ff, #0072ff);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Container */
+.container {
+    background: white;
+    padding: 25px;
+    width: 350px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+/* Input */
+input {
+    width: 70%;
+    padding: 10px;
+}
+
+/* Button */
+button {
+    padding: 10px;
+    background: #0072ff;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+/* List */
+ul {
+    list-style: none;
+    padding: 0;
+    margin-top: 15px;
+}
+
+li {
+    background: #f4f4f4;
+    margin: 5px 0;
+    padding: 10px;
+    display: flex;
+    justify-content: space-between;
+    border-radius: 5px;
+}
+
+/* Done task */
+.done {
+    text-decoration: line-through;
+    color: gray;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+    <h2>To-Do App 📝</h2>
+
+    <input type="text" id="taskInput" placeholder="Enter task">
+    <button onclick="addTask()">Add</button>
+
+    <ul id="taskList"></ul>
+</div>
+
+<script>
+function addTask() {
+    let input = document.getElementById("taskInput");
+    let task = input.value.trim();
+
+    if (task === "") {
+        alert("Enter a task!");
+        return;
+    }
+
+    let li = document.createElement("li");
+    li.innerHTML = task;
+
+    // Mark as done
+    li.onclick = function() {
+        li.classList.toggle("done");
+    };
+
+    // Delete button
+    let del = document.createElement("button");
+    del.innerText = "X";
+    del.onclick = function(e) {
+        e.stopPropagation();
+        li.remove();
+    };
+
+    li.appendChild(del);
+    document.getElementById("taskList").appendChild(li);
+
+    input.value = "";
+}
+</script>
+
+</body>
+</html>

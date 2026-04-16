@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Automated Logging System</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: linear-gradient(to right, #4facfe, #00f2fe);
+    padding: 20px;
+}
+
+.container {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    max-width: 900px;
+    margin: auto;
+}
+
+h2 {
+    text-align: center;
+}
+
+/* Inputs */
+input {
+    padding: 8px;
+    margin: 5px;
+}
+
+/* Button */
+button {
+    padding: 8px 12px;
+    background: #007BFF;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+/* Tables */
+table {
+    width: 100%;
+    margin-top: 15px;
+    border-collapse: collapse;
+}
+
+th, td {
+    border: 1px solid #ccc;
+    padding: 10px;
+    text-align: center;
+}
+
+th {
+    background: #007BFF;
+    color: white;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Automated Logging System</h2>
+
+    <!-- Employee Input -->
+    <input type="text" id="name" placeholder="Name">
+    <input type="text" id="dept" placeholder="Department">
+    <input type="number" id="salary" placeholder="Salary">
+
+    <button onclick="addEmployee()">Add</button>
+    <button onclick="updateEmployee()">Update Salary</button>
+    <button onclick="deleteEmployee()">Delete</button>
+
+    <!-- Employee Table -->
+    <h3>Employee Table</h3>
+    <table id="empTable">
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Dept</th>
+            <th>Salary</th>
+        </tr>
+    </table>
+
+    <!-- Log Table (View) -->
+    <h3>Log Table (Audit View)</h3>
+    <table id="logTable">
+        <tr>
+            <th>Emp ID</th>
+            <th>Action</th>
+            <th>Old Salary</th>
+            <th>New Salary</th>
+            <th>Time</th>
+        </tr>
+    </table>
+</div>
+
+<script>
+let employees = [];
+let id = 1;
+
+// 🔹 Simulated Trigger (Log Function)
+function logAction(empId, action, oldSal, newSal) {
+    let table = document.getElementById("logTable");
+    let row = table.insertRow();
+
+    row.insertCell(0).innerText = empId;
+    row.insertCell(1).innerText = action;
+    row.insertCell(2).innerText = oldSal || "-";
+    row.insertCell(3).innerText = newSal || "-";
+    row.insertCell(4).innerText = new Date().toLocaleString();
+}
+
+// ➕ INSERT (Trigger)
+function addEmployee() {
+    let name = document.getElementById("name").value;
+    let dept = document.getElementById("dept").value;
+    let salary = document.getElementById("salary").value;
+
+    if (!name || !dept || !salary) {
+        alert("Fill all fields!");
+        return;
+    }
+
+    let emp = { id: id++, name, dept, salary };
+    employees.push(emp);
+
+    let table = document.getElementById("empTable");
+    let row = table.insertRow();
+    row.insertCell(0).innerText = emp.id;
+    row.insertCell(1).innerText = name;
+    row.insertCell(2).innerText = dept;
+    row.insertCell(3).innerText = salary;
+
+    // Trigger log
+    logAction(emp.id, "INSERT", "-", salary);
+}
+
+// ✏️ UPDATE (Trigger)
+function updateEmployee() {
+    let empId = prompt("Enter Employee ID to update:");
+    let newSalary = prompt("Enter New Salary:");
+
+    let emp = employees.find(e => e.id == empId);
+
+    if (!emp) {
+        alert("Employee not found!");
+        return;
+    }
+
+    let oldSalary = emp.salary;
+    emp.salary = newSalary;
+
+    let rows = document.querySelectorAll("#empTable tr");
+    rows.forEach(r => {
+        if (r.cells[0] && r.cells[0].innerText == empId) {
+            r.cells[3].innerText = newSalary;
+        }
+    });
+
+    // Trigger log
+    logAction(empId, "UPDATE", oldSalary, newSalary);
+}
+
+// ❌ DELETE (Trigger)
+function deleteEmployee() {
+    let empId = prompt("Enter Employee ID to delete:");
+
+    let index = employees.findIndex(e => e.id == empId);
+
+    if (index === -1) {
+        alert("Employee not found!");
+        return;
+    }
+
+    let oldSalary = employees[index].salary;
+    employees.splice(index, 1);
+
+    let table = document.getElementById("empTable");
+    for (let i = 1; i < table.rows.length; i++) {
+        if (table.rows[i].cells[0].innerText == empId) {
+            table.deleteRow(i);
+            break;
+        }
+    }
+
+    // Trigger log
+    logAction(empId, "DELETE", oldSalary, "-");
+}
+</script>
+
+</body>
+</html>

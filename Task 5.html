@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Mini E-Commerce</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: #f4f4f4;
+    margin: 0;
+}
+
+/* Header */
+header {
+    background: #333;
+    color: white;
+    padding: 15px;
+    text-align: center;
+}
+
+/* Layout */
+.container {
+    display: flex;
+}
+
+/* Products */
+.products {
+    width: 70%;
+    padding: 20px;
+}
+
+.product {
+    background: white;
+    padding: 15px;
+    margin: 10px;
+    display: inline-block;
+    width: 200px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+button {
+    padding: 8px;
+    background: #28a745;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+/* Cart */
+.cart {
+    width: 30%;
+    background: #fff;
+    padding: 20px;
+    border-left: 2px solid #ccc;
+}
+
+.cart ul {
+    list-style: none;
+    padding: 0;
+}
+
+.cart li {
+    margin: 5px 0;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>Mini E-Commerce 🛒</h2>
+</header>
+
+<div class="container">
+
+    <!-- Products -->
+    <div class="products">
+        <h3>Products</h3>
+
+        <div class="product">
+            <h4>Shirt</h4>
+            <p>₹500</p>
+            <button onclick="addToCart('Shirt',500)">Add</button>
+        </div>
+
+        <div class="product">
+            <h4>Shoes</h4>
+            <p>₹1200</p>
+            <button onclick="addToCart('Shoes',1200)">Add</button>
+        </div>
+
+        <div class="product">
+            <h4>Watch</h4>
+            <p>₹2000</p>
+            <button onclick="addToCart('Watch',2000)">Add</button>
+        </div>
+
+    </div>
+
+    <!-- Cart -->
+    <div class="cart">
+        <h3>Cart</h3>
+        <ul id="cartList"></ul>
+        <h4>Total: ₹<span id="total">0</span></h4>
+    </div>
+
+</div>
+
+<script>
+let total = 0;
+
+function addToCart(name, price) {
+    let li = document.createElement("li");
+    li.innerText = name + " - ₹" + price;
+
+    let del = document.createElement("button");
+    del.innerText = "X";
+    del.onclick = function() {
+        li.remove();
+        total -= price;
+        updateTotal();
+    };
+
+    li.appendChild(del);
+    document.getElementById("cartList").appendChild(li);
+
+    total += price;
+    updateTotal();
+}
+
+function updateTotal() {
+    document.getElementById("total").innerText = total;
+}
+</script>
+
+</body>
+</html>

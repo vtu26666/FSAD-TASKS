@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Library Database</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: linear-gradient(to right, #8e2de2, #4a00e0);
+    padding: 20px;
+}
+
+h2 {
+    text-align: center;
+    color: white;
+}
+
+/* Container */
+.container {
+    max-width: 800px;
+    margin: auto;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+/* Inputs */
+input {
+    padding: 8px;
+    margin: 5px;
+}
+
+/* Button */
+button {
+    padding: 8px 12px;
+    background: #4a00e0;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+/* Table */
+table {
+    width: 100%;
+    margin-top: 20px;
+    border-collapse: collapse;
+}
+
+th, td {
+    border: 1px solid #ccc;
+    padding: 10px;
+    text-align: center;
+}
+
+th {
+    background: #4a00e0;
+    color: white;
+}
+</style>
+
+</head>
+
+<body>
+
+<h2>Library Database 📚</h2>
+
+<div class="container">
+
+    <!-- Add Book -->
+    <input type="text" id="bookName" placeholder="Book Name">
+    <input type="text" id="authorName" placeholder="Author">
+    <button onclick="addBook()">Add Book</button>
+
+    <!-- Table -->
+    <table id="bookTable">
+        <tr>
+            <th>Book Name</th>
+            <th>Author</th>
+            <th>Action</th>
+        </tr>
+    </table>
+
+</div>
+
+<script>
+function addBook() {
+    let book = document.getElementById("bookName").value;
+    let author = document.getElementById("authorName").value;
+
+    if (book === "" || author === "") {
+        alert("Enter all fields!");
+        return;
+    }
+
+    let table = document.getElementById("bookTable");
+    let row = table.insertRow();
+
+    row.insertCell(0).innerText = book;
+    row.insertCell(1).innerText = author;
+
+    // Delete button
+    let delBtn = document.createElement("button");
+    delBtn.innerText = "Delete";
+    delBtn.onclick = function() {
+        table.deleteRow(row.rowIndex);
+    };
+
+    row.insertCell(2).appendChild(delBtn);
+
+    document.getElementById("bookName").value = "";
+    document.getElementById("authorName").value = "";
+}
+</script>
+
+</body>
+</html>
